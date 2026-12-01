@@ -1,25 +1,51 @@
-num1 = int(input("enter first number  "))
-op = input("enter the operator (+,-,/,*))
-num2 = int(input("enter second number : "))
+CYAN = "\033[96m"
+RESET = "\033[0m"
+art = """
++--------------------+
+WORK OF OWUSU EMMANUEL 
+2 ARTS 12
+PROJECT OF ARTS12
++-------------------+
 
-#MAIN OPERATION
+"""
+print(CYAN + art + RESET)
 
-if op == "+":
-  result = num1 + num2
+# CALCULATOR CODE 
+while True:
+    try:
+        first = float(input("enter first digit: "))
+        op = input("enter operator (+,-,/,*): ")
+        last = float(input("enter second digit: "))
 
-elif op == "-":
-   result = num1 - num2
+        if op == "+":
+            result = first + last
+            print(f"Answer: {result}")
 
-elif op == "/" and num2 = 0:
-       print("CAN'T BE DIVISIBLE BY 0")
+        elif op == "-":
+            result = first - last
+            print(f"Answer: {result}")
 
-if op == "/" and num2 != 0:
-      result = num1 // num2
+        elif op == "/":
+            if last == 0:
+                print("CAN'T DIVIDE BY ZERO")
+                continue
+            else:
+                result = first / last
+                print(f"Answer: {result}")
 
-elif op == "*":
-   result =num1 * num2 
+        elif op == "*":
+            result = first * last
+            print(f"Answer: {result}")
+        
+        else:
+            print("Invalid operator! Use +, -, /, *")
+            continue
 
-else:
-  print("INVALID OPERATOR")
-print("THANK U FOR USING ANONYMOUS CODES ")
-print("_" * 30)
+        # Ask if user wants to continue
+        again = input("Do you want to calculate again? (yes/no): ").lower()
+        if again != "no":
+            print("Thank you! Project by Owusu Emmanuel")
+            break
+
+    except ValueError:
+        print("Please enter only numbers!")
